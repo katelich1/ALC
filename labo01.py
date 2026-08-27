@@ -43,7 +43,6 @@ print(a-b) #no es el resultado esperado (redondea a 0.04999999999999 , esto depe
 # bits infinitos -> mantisa infinita
 #%%
 #ej4
-<<<<<<< HEAD
 
 
 def esCuadrada(A):
@@ -97,5 +96,3 @@ def matricesIguales(A,B):
                 return False
     return True
     
-=======
->>>>>>> ed4654a1b81e6b1658dde195cc1b6f90c6009691
