@@ -10,17 +10,26 @@ def error_relativo(x,y):
     y_aprox=np.float64(y)
     res=abs(x_aprox-y_aprox)/abs(x_aprox)
     return res
+# def matricesIguales(A,B):
+#     if (A.shape!=B.shape) or (A.ndim!=B.ndim):
+#         return False
+#     f,c = A.shape
+#     for i in range (f):
+#         for j in range (c):
+#             if (abs(A[i,j])<10**-8 and abs(B[i,j])<10**-8):
+#                 diferencia = error(A[i,j],B[i,j])
+#             else:
+#                 diferencia = error_relativo(A[i,j],B[i,j])
+#             if diferencia>(10**-8):
+#                 return False
+#     return True
 def matricesIguales(A,B):
     if (A.shape!=B.shape) or (A.ndim!=B.ndim):
         return False
     f,c = A.shape
     for i in range (f):
-        for j in range (c):
-            if (abs(A[i,j])<10**-8 and abs(B[i,j])<10**-8):
-                diferencia = error(A[i,j],B[i,j])
-            else:
-                diferencia = error_relativo(A[i,j],B[i,j])
-            if diferencia>(10**-8):
+        for j in range(c):
+            if np.isclose(A[i,j],B[i,j]) == False:
                 return False
     return True
     
