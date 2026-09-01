@@ -10,6 +10,8 @@ def error_relativo(x,y):
     y_aprox=np.float64(y)
     res=abs(x_aprox-y_aprox)/abs(x_aprox)
     return res
+
+# dos for es mucho tiempo de ejecucion, convenia mas hacer A-B y ahi ver la diferencia
 # def matricesIguales(A,B):
 #     if (A.shape!=B.shape) or (A.ndim!=B.ndim):
 #         return False
