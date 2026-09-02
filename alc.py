@@ -1,4 +1,4 @@
-# importamos numpy?
+import numpy as np
 # MODULO ALC
 def error(x,y):
     x_aprox=np.float64(x)

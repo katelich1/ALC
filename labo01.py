@@ -57,8 +57,6 @@ def traspuesta(A):
             B[i,j]=A[j,i]
         i+=1
     return B
-
-# MODULO ALC
 def esSimetrica(A):
     if esCuadrada(A):
         B=traspuesta(A)
@@ -72,15 +70,17 @@ def esSimetrica(A):
         return True
     else: 
         return False
+    
+# MODULO ALC
 def error(x,y):
-    aprox=np.float64(y)
-    error=abs(x-aprox)
+    x_aprox=np.float64(x)
+    y_aprox=np.float64(y)
+    error=abs(x_aprox-y_aprox)
     return error
 def error_relativo(x,y):
-    if x==0:
-        return "no se puede calcular, ingrese algún x!=0"
-    aprox=np.float64(y)
-    res=abs(x-aprox)/abs(x)
+    x_aprox=np.float64(x)
+    y_aprox=np.float64(y)
+    res=abs(x_aprox-y_aprox)/abs(x_aprox)
     return res
 def matricesIguales(A,B):
     if (A.shape!=B.shape) or (A.ndim!=B.ndim):
@@ -88,7 +88,7 @@ def matricesIguales(A,B):
     f,c = A.shape
     for i in range (f):
         for j in range (c):
-            if (A[i,j]==0 or B[i,j]==0):
+            if (abs(A[i,j])<10**-8 and abs(B[i,j])<10**-8):
                 diferencia = error(A[i,j],B[i,j])
             else:
                 diferencia = error_relativo(A[i,j],B[i,j])

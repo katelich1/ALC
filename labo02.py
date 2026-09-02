@@ -106,11 +106,15 @@ def rota(theta):
     return np.array([[np.cos(theta),-np.sin(theta)],
                  [np.sin(theta),np.cos(theta)]])
 def escala(s):
-    return np.diag(s)
+    f = len(s)
+    A = np.zeros((f,f))
+    for i in range(f):
+        A[i,i]=s[i] 
+    return A
 def rota_y_escala(theta,s):
     T1 = rota(theta)
     T2 = escala(s)
-    return T2@T1
+    return T2@T1 
 def afin(theta,s,b):
     T=rota_y_escala(theta,s)
     #matriz 2x2, quiero una 3x3 -> matriz aumentada, b en la ultima columna y la ultima fila [0,0,1]
@@ -120,6 +124,9 @@ def afin(theta,s,b):
     res[2]=[0,0,1]  
     return res
 def trans_afin(v,theta,s,b):
-    v_homo = np.append(v,1)
+    n=len(v)
+    v_homo = np.ones(n+1)
+    for i in range(n):
+        v_homo[i] = v[i]
     w = afin(theta,s,b)@v_homo
     return w[0:2]
