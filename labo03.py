@@ -68,26 +68,45 @@ def normaMatMC_v2(A, q, p, Np):
 
 def normaExacta(A,p=[1,'inf']):
     res=None
+    res1=0
+    resinf=0
     f,c=A.shape
     modulo_A = abs(A)
     suma1=0
     suma_inf=0
     normas1=[]
     normas_inf=[]
-    if p==1:
-        for j in range (c):
-            for i in range (f):
-                suma1+=modulo_A[i,j]
-            normas1.append(suma1)
-            suma1=0
-        res=max(normas1)
-    elif p=='inf':
-        for i in range(f):
-            for j in range(c):
-                suma_inf+=modulo_A[i,j]
-            normas_inf.append(suma_inf)
-            suma_inf=0
-        res=max(normas_inf)
+    if isinstance(p,int):
+        if p==1:
+            for j in range (c):
+                for i in range (f):
+                    suma1+=modulo_A[i,j]
+                normas1.append(suma1)
+                suma1=0
+            res=max(normas1)
+    elif isinstance(p,str):
+        if p=='inf':
+            for i in range(f):
+                for j in range(c):
+                    suma_inf+=modulo_A[i,j]
+                normas_inf.append(suma_inf)
+                suma_inf=0
+            res=max(normas_inf)
+    else:
+        if p[0]==1:
+            for j in range (c):
+                for i in range (f):
+                    suma1+=modulo_A[i,j]
+                normas1.append(suma1)
+                suma1=0
+            res1=max(normas1)
+            for i in range(f):
+                for j in range(c):
+                    suma_inf+=modulo_A[i,j]
+                normas_inf.append(suma_inf)
+                suma_inf=0
+            resinf=max(normas_inf)
+            res=[res1,resinf]
     return res
 
 def condMC(A,p,Np):
