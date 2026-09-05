@@ -1,5 +1,6 @@
 # Tests L03-Normas
 import numpy as np
+import numpy.linalg as lng
 def calcularAx(A,x):
     f,c=A.shape
     B=np.zeros((f,1), dtype=A.dtype)
@@ -24,6 +25,7 @@ def norma(x,p):
     else:
         res=max(modulo_x)
     return res
+
 def normaliza(X,p):
     res=[]
     N=len(X)
@@ -64,7 +66,6 @@ def normaMatMC_v2(A, q, p, Np):
             
     return max_norm, best_x
 
-# Devuelve una lista con las normas 1 e inf de matriz A usando expresiones del 2)c
 def normaExacta(A,p=[1,'inf']):
     res=None
     f,c=A.shape
@@ -88,6 +89,15 @@ def normaExacta(A,p=[1,'inf']):
             suma_inf=0
         res=max(normas_inf)
     return res
-def condMC(A,p):
-    res=0
-    return res
+
+def condMC(A,p,Np):
+    A_inversa = lng.inv(A) 
+    norma_A = normaMatMC(A,p,p,Np)[0]
+    norma_inversa = normaMatMC(A_inversa,p,p,Np)[0]
+    return (norma_A*norma_inversa)
+
+def condExacta(A,p):
+    norma_A = normaExacta(A,p)
+    A_inversa = lng.inv(A)
+    norma_inversa = normaExacta(A_inversa,p)
+    return (norma_A*norma_inversa)
