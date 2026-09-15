@@ -76,6 +76,21 @@ def calculaLU(A):
 
     return L, U, cant_op
 
+
+def res_tri (L, b, inferior=True):
+    f_L, c_L = L.shape()
+    Lc = L.copy()
+    x = np.zeros((f_L))
+    if c_L != b.shape():
+        return None
+    if (inferior):
+        x[0]=b[0]/Lc[0,0]
+        for i in range (0,c_L):
+            #sumar los elementos q paso restando, los paso y luego divido x el coeficiente -> tengo la diagonal -> tengo ese elemento x, si tengo mas filas abajo modifico la matriz y sigo
+            Lc[i:f_L,i]*=x[i]
+
+
+
 def main():
     n = 7
     B = np.eye(n) - np.tril(np.ones((n,n)),-1) 
