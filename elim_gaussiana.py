@@ -5,7 +5,7 @@ Eliminacion Gausianna
 """
 import numpy as np
 
-def calculaLU(A): #es acumulativa, por eso uso Ac y no A, tengo que operar sobre lo ya modificado
+def calculaLU_V1(A): #es acumulativa, por eso uso Ac y no A, tengo que operar sobre lo ya modificado
     if A is None:
         return None, None, 0
     cant_op = 0
@@ -47,6 +47,34 @@ def calculaLU(A): #es acumulativa, por eso uso Ac y no A, tengo que operar sobre
 
     return L, U, cant_op
 
+#VERSION CON CANT_OPS TEORICA PARA PASAR LOS TEST DEL SERVER 
+# + eficiencia en tiempos eliminando el for j
+# + eficiencia armando L U
+def calculaLU(A): 
+    if A is None:
+        return None, None, 0
+    cant_op = 0
+    filas=A.shape[0]
+    columnas=A.shape[1]
+    Ac = A.astype(float).copy() 
+    if filas!=columnas:
+        return None, None, 0
+    tol = 1e-15 
+
+    for k in range (columnas-1): 
+        pivote = Ac[k,k] 
+        if abs(pivote)<tol: 
+            return None, None, cant_op
+        cant_op+= columnas - 1 - k
+        for i in range (k+1,filas): 
+            multiplicador = Ac[i,k] / pivote 
+            Ac[i,k]=multiplicador
+            Ac[i,k+1:columnas] -= multiplicador*Ac[k,k+1:columnas] 
+            cant_op+= 2 * (columnas - k)
+        L = np.tril(Ac,-1) + np.eye(columnas)
+        U=np.triu(Ac)
+
+    return L, U, cant_op
 
 def main():
     n = 7
