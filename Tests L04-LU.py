@@ -1,4 +1,4 @@
-from elim_gaussiana import calculaLU#, res_tri, inversa, calculaLDV, esSDP
+from labo04 import calculaLU, res_tri#, inversa, calculaLDV, esSDP
 import numpy as np
 
 # TESTS L04-LU
