@@ -102,8 +102,21 @@ def res_tri (L, b, inferior=True):
         return x
 
 def inversa(A):
-
-    return  
+    n = A.shape[0]
+    L, U, _ = calculaLU(A)
+    if (L is None or U is None):
+        return None
+    vector_id = np.zeros(n)
+    y = np.zeros((n,n)
+    res = np.zeros(n,n)
+    for i in range (n):
+        vector_id[i] = 1
+        x_i = res_tri(L,vector_id)
+        y(0:,i)=x_i
+        a_i = res_tri(U, x_i, False)
+        res(0:,i) = a_i
+        vector_id[i]=0
+    return res  
 
 
             
