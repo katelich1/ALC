@@ -15,7 +15,7 @@ def calculaLU(A): #es acumulativa, por eso uso Ac y no A, tengo que operar sobre
     if filas!=columnas:
         return None, None, 0
     
-    L = np.zeros((filas,columnas))
+    L = np.eye(filas)
     U = np.zeros((filas,columnas))
 
     tol = 1e-15 # evitamos cancelaciones catastróficas
@@ -23,7 +23,7 @@ def calculaLU(A): #es acumulativa, por eso uso Ac y no A, tengo que operar sobre
     for k in range (columnas-1): # A^(k) 
         pivote = Ac[k,k] #k es la fila pivote
         #si el pivote es nulo no puedo factorizar
-        if abs(pivote)<tol: 
+        if abs(pivote)==0: 
             return None, None, 0
         for i in range (k+1,filas): 
             multiplicador = Ac[i,k] / pivote 
@@ -81,14 +81,13 @@ def res_tri (L, b, inferior=True):
     f_L, c_L = L.shape
     x = np.zeros((f_L))
     suma_acum = 0
-    tol = 1e-15
     if c_L != len(b):
         return None
     if (inferior): #puedo usar np.sum aca?
         for i in range (0,f_L):
             for j in range (0,i): 
                 suma_acum+=L[i,j]*x[j] #chequear abajo de esto que no haya cancelaciones catastróficas
-            if (abs(L[i,i]<tol)):
+            if (abs(L[i,i]==0)):
                 return None
             x[i]=(b[i] - suma_acum)/L[i,i]
             suma_acum=0
@@ -97,31 +96,59 @@ def res_tri (L, b, inferior=True):
         for i in range (f_L-1,-1,-1):
             for j in range(c_L-1,i,-1): 
                 suma_acum+=L[i,j]*x[j]
+            if (abs(L[i,i]==0)):
+                return None
             x[i]=(b[i]-suma_acum)/L[i,i]
             suma_acum=0
         return x
 
 def inversa(A):
-    n = A.shape[0]
-    L, U, _ = calculaLU(A)
-    if (L is None or U is None):
+    f,c = A.shape
+    if (f!=c):
         return None
-    vector_id = np.zeros(n)
-    y = np.zeros((n,n)
-    res = np.zeros(n,n)
+    else:
+        n = f
+    L, U, _ = calculaLU(A)
+    if (L is None or U[n-1,n-1]==0):
+        return None
+    id = np.eye(n)
+    res = np.zeros((n,n))
     for i in range (n):
-        vector_id[i] = 1
+        vector_id = id[i]
         x_i = res_tri(L,vector_id)
-        y(0:,i)=x_i
         a_i = res_tri(U, x_i, False)
-        res(0:,i) = a_i
-        vector_id[i]=0
+        res[0:,i] = a_i
     return res  
 
+def traspuesta(A):
+    f,c=A.shape
+    B=np.zeros((c,f), dtype=A.dtype)
+    i=0
+    while i<c:
+        for j in range(0,f,1):
+            B[i,j]=A[j,i]
+        i+=1
+    return B
 
-            
+def calculaLDV(A):
+    f,c = A.shape
+    if (f!=c):
+        return None
+    L,U,_ = calculaLU(A)
+    L_moño,U_moño,_ = calculaLU(traspuesta(U))
+    return L, U_moño, traspuesta(L_moño) #ok pero por que?
 
-
+def esSDP(A,atol=1e-8):
+    f,c = A.shape
+    if (f!=c):
+        return False
+    if (not np.isclose(A,traspuesta(A)).any()):
+        return False
+    L,D,V = calculaLDV(A)
+    for i in range(D.shape[0]):
+        if (not D[i,i]>0):
+            return False
+    return True
 
 def main():
     n = 7
@@ -141,3 +168,4 @@ if __name__ == "__main__":
     main()
     
     
+
