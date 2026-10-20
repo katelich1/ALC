@@ -36,7 +36,7 @@ def prod_matricial(A,B):
         for k in range(m):
             suma=0
             for j in range(c):
-                suma+=A[i,j]*B[j,i]
+                suma+=A[i,j]*B[j,k]
             C[i,k]=suma
     return C
             
@@ -75,14 +75,13 @@ def QR_con_HH(A,tol=1e-12,extras=False):
     Q = np.eye(m)
     for k in range (n):
         x = R[k:m,k].copy()
-        if abs(x[0])!=x[0]:
-            x_monio = abs(x[0])
+        if x[0]>=0:
+            alpha = -norma(x,2)
         else:
-            x_monio = -x[0]
-        alpha = x_monio * norma(x,2)
+            alpha = norma(x,2)
         e1=np.zeros(m-k)
         e1[0]=1
-        u = x-alpha*e1
+        u = x-alpha*e1 #por definicion del signo alpha se evitan cancelaciones, esto es una suma
         if norma(u,2)>tol:
             u=u/norma(u,2)
             u_col = u.reshape(-1, 1)
@@ -95,13 +94,12 @@ def QR_con_HH(A,tol=1e-12,extras=False):
 
         
 def calculaQR(A,metodo='RH',tol=1e-12):
-    """
-    A una matriz de n x n 
-    tol la tolerancia con la que se filtran elementos nulos en R    
-    metodo = ['RH','GS'] usa reflectores de Householder (RH) o Gram Schmidt (GS) para realizar la factorizacion
-    retorna matrices Q y R calculadas con Gram Schmidt (y como tercer argumento opcional, el numero de operaciones)
-    Si el metodo no esta entre las opciones, retorna None
-    """
+   if metodo == "RH":
+        return QR_con_HH(A,tol)
+   elif metodo=="GS":
+       return QR_con_GS(A, tol)
+   else:
+       return None        
 
 # Tests L05-QR:
 
@@ -147,11 +145,11 @@ Q4h,R4h = QR_con_HH(A4)
 check_QR(Q4h,R4h,A4)
 
 # --- TESTS PARA calculaQR ---
-# Q2c,R2c = calculaQR(A2,metodo='RH')
-# check_QR(Q2c,R2c,A2)
+Q2c,R2c = calculaQR(A2,metodo='RH')
+check_QR(Q2c,R2c,A2)
 
-# Q3c,R3c = calculaQR(A3,metodo='GS')
-# check_QR(Q3c,R3c,A3)
+Q3c,R3c = calculaQR(A3,metodo='GS')
+check_QR(Q3c,R3c,A3)
 
-# Q4c,R4c = calculaQR(A4,metodo='RH')
-# check_QR(Q4c,R4c,A4)
+Q4c,R4c = calculaQR(A4,metodo='RH')
+check_QR(Q4c,R4c,A4)
